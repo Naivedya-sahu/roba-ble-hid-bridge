@@ -1,24 +1,18 @@
-# Copyright (c) 2026 hirosato.sou
-#
 # SPDX-License-Identifier: Apache-2.0
-
-nrf5_mbr:
+# XIAO Adafruit UF2 / SoftDevice-reserved layout. Never build Raytac board.c.
+softdevice_reserved:
   address: 0x0
-  end_address: 0x1000
-  size: 0x1000
+  size: 0x27000
   region: flash_primary
 app:
-  address: 0x1000
-  end_address: 0xdc000
-  size: 0xdb000
+  address: 0x27000
+  size: 0xc5000
   region: flash_primary
 settings_storage:
-  address: 0xdc000
-  end_address: 0xe0000
-  size: 0x4000
+  address: 0xec000
+  size: 0x8000
   region: flash_primary
-nrf5_bootloader:
-  address: 0xe0000
-  end_address: 0x100000
-  size: 0x20000
+uf2_partition:
+  address: 0xf4000
+  size: 0xc000
   region: flash_primary

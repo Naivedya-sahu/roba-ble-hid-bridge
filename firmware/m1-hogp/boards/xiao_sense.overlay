@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/ {
+    chosen {
+        /delete-property/ zephyr,console;
+        /delete-property/ zephyr,shell-uart;
+        /delete-property/ zephyr,uart-mcumgr;
+        /delete-property/ zephyr,bt-mon-uart;
+        /delete-property/ zephyr,bt-c2h-uart;
+    };
+};
+&usb_cdc_acm_uart { status = "disabled"; };
+&uart0 { status = "disabled"; };

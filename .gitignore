@@ -26,3 +26,14 @@ twister-out.*/
 # --- OS cruft ---
 .DS_Store
 Thumbs.db
+
+# Local verification and downloaded SDK excerpts
+.unlazy/
+delivery/
+docs/*-sdk.h
+docs/bt-Kconfig-sdk
+docs/ncs-west.yml
+docs/xiao-*.dts*
+*.exe
+*.uf2
+__pycache__/
