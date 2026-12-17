@@ -9,7 +9,8 @@ NCS=6961c01f95c2ec9f0f61870b68904bd398811f49
 ZEPHYR=aa34a5632971262ce4002e73ed0fb09e9bd14808
 mkdir -p "$OUT"
 if [ ! -d "$SDK/.west" ]; then
-  west init -m https://github.com/nrfconnect/sdk-nrf --mr "$NCS" "$SDK"
+  west init -m https://github.com/nrfconnect/sdk-nrf --mr v2.9.3 "$SDK"
+  [ "$(git -C "$SDK/nrf" rev-parse HEAD)" = "$NCS" ]
   (cd "$SDK" && west update --narrow -o=--depth=1)
 fi
 [ "$(git -C "$SDK/nrf" rev-parse HEAD)" = "$NCS" ]

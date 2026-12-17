@@ -340,8 +340,8 @@ int main(void)
             return -ENODEV;
     }
     k_work_reschedule(&status_work, K_NO_WAIT);
-    int err = bt_hogp_init(&hogp, &hogp_init_params);
-    if (!err) err = bt_conn_auth_cb_register(&auth_callbacks);
+    bt_hogp_init(&hogp, &hogp_init_params);
+    int err = bt_conn_auth_cb_register(&auth_callbacks);
     if (!err) err = bt_conn_auth_info_cb_register(&auth_info_callbacks);
     if (!err) err = bt_enable(NULL);
     if (!err) err = settings_load();
